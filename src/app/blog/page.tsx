@@ -122,6 +122,17 @@ export default function BlogsLandingPage() {
   const blogDataList: BlogItem[] = [
 
     {
+      title: "Business Email Hosting in UAE: What to Look For | 4Biz ",
+      excerpt: "Need professional email for your business in UAE? 4Biz International explains hosted email options, security, setup, and how to choose the right one.",
+      slug: "/blog/business-email-hosting-uae/",
+      image: "/blog/business-email-hosting-uae-1.webp",
+      date: "Dec 04, 2026",
+      author: "4Biz International LLC",
+      authorUrl: "https://www.4bizinternational.com/",
+      category: "Digital Marketing"
+    },
+
+    {
       title: "Managed Web Hosting in UAE: Managed vs Self-Managed | 4Biz ",
       excerpt: "Cloud hosting or traditional hosting for your website in UAE? 4Biz International compares uptime, scaling, security, and when each fits.",
       slug: "/blog/managed-web-hosting-uae/",
