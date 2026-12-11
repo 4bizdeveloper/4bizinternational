@@ -94,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogPages: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/blog/best-it-solutions-company-uae/`,
-      lastModified: new Date('2026-12-12'), // Dec 12, 2026
+      lastModified: new Date('2026-12-11'), // Dec 12, 2026
       changeFrequency: 'monthly',
       priority: 0.6,
     },
