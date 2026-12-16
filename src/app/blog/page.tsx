@@ -120,6 +120,17 @@ function BlogCardList({ blogs }: { blogs: BlogItem[] }) {
 
 export default function BlogsLandingPage() {
   const blogDataList: BlogItem[] = [
+    {
+      title: "Custom Software Development in UAE: What to Know | 4Biz",
+      excerpt: "Need custom software? 4Biz International explains when it beats off-the-shelf, how projects work, and how to choose a developer in UAE. ",
+      slug: "/blog/custom-software-development-uae/",
+      image: "/blog/custom-software-development-uae-1.webp",
+      date: "Dec 16, 2026",
+      author: "4Biz International LLC",
+      authorUrl: "https://www.4bizinternational.com/",
+      category: "Digital Marketing"
+    },
+
 
     
     {
