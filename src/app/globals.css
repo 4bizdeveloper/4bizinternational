@@ -128,3 +128,27 @@ body {
   }
   .hrms-page .hrms-card { transition: none !important; }
 }
+
+/* Tighter section rhythm keeps the full HRMS story intact without oversized gaps. */
+.hrms-page > section:not(.hrms-hero) {
+  padding-block: clamp(2.25rem, 4.2vw, 3.5rem);
+}
+.hrms-page .hrms-hero-inner { padding-block: clamp(4.75rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem); }
+.product-catalog-card {
+  border: 1px solid rgba(255,255,255,.65);
+  transition: transform .3s cubic-bezier(.2,.75,.25,1), box-shadow .3s ease;
+}
+.product-catalog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 78px rgba(2, 10, 35, .48);
+}
+.product-catalog-card a:focus-visible {
+  outline: 3px solid #00d2f1;
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .product-catalog-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-catalog-card { transition: none !important; }
+}
