@@ -235,6 +235,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en" 
       className="scroll-smooth bg-black text-white antialiased h-full md:overflow-y-scroll selection:bg-neutral-800 selection:text-white"
       style={{ scrollBehavior: 'smooth' }}
+      suppressHydrationWarning
     >
       <head>
         <meta name="geo.region" content="AE-DU" />
