@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next";\nimport type { ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Banknote, Bot, BriefcaseBusiness,
   CalendarCheck, Check, CheckCircle2, Clock3, FileCheck2, FileText, Globe2,
-  HeartHandshake, Laptop, LockKeyhole, MapPin, MessageCircle, ScanQrCode,
+  HeartHandshake, Laptop, MapPin, MessageCircle, ScanQrCode,
   ShieldCheck, Smartphone, Sparkles, Users, Wallet, Workflow, Zap
 } from "lucide-react";
 
@@ -91,7 +91,7 @@ const jsonLd = {
   ]
 };
 
-function SectionEyebrow({ children }: { children: React.ReactNode }) {
+function SectionEyebrow({ children }: { children: ReactNode }) {
   return <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-blue-700">{children}</p>;
 }
 
