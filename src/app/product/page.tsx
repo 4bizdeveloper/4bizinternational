@@ -117,7 +117,7 @@ const PRODUCTS: ProductItem[] = [
       { label: "Currencies", value: "AED + INR" },
       { label: "Employee Access", value: "No App Install" },
     ],
-    href: "/hrms-software-uae-india",
+    href: "/product/hrms-software-uae-india",
   },
   {
     id: "4biz-invoicing",
