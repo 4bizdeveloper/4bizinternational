@@ -170,3 +170,143 @@ body {
 @media (max-width: 640px) {
   .hrms-page #faq details { padding-block: .85rem; }
 }
+
+
+/* HRMS: explicit contrast zones — light sections always use dark typography,
+   dark sections use bright typography. Light panels inside dark sections are
+   intentionally exempted so their text remains dark. */
+.hrms-page .hrms-light-section {
+  color: #172440;
+  background-color: #f8fbff;
+}
+.hrms-page .hrms-light-section :is(h1,h2,h3,h4,h5,h6,summary) {
+  color: #111d39 !important;
+}
+.hrms-page .hrms-light-section :is(p,li,small) {
+  color: #334155;
+}
+.hrms-page .hrms-light-section .text-slate-400,
+.hrms-page .hrms-light-section .text-slate-500 {
+  color: #475569 !important;
+}
+.hrms-page .hrms-light-section .text-slate-600 {
+  color: #334155 !important;
+}
+.hrms-page .hrms-dark-section {
+  color: #f8fafc;
+}
+.hrms-page .hrms-dark-section :is(.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700) {
+  color: #e2e8f0 !important;
+}
+.hrms-page .hrms-dark-section .hrms-eyebrow {
+  color: #bfdbfe !important;
+}
+.hrms-page .hrms-dark-section :is(.text-blue-100,.text-blue-200) {
+  color: #dbeafe !important;
+}
+.hrms-page .hrms-dark-section :is(.text-cyan-100,.text-cyan-200,.text-cyan-300) {
+  color: #a5f3fc !important;
+}
+/* Preserve intentional dark-on-light dashboards/cards nested inside dark sections. */
+.hrms-page .hrms-dark-section .hrms-light-panel {
+  color: #172440 !important;
+}
+.hrms-page .hrms-dark-section .hrms-light-panel :is(h1,h2,h3,h4,h5,h6,summary) {
+  color: #172440 !important;
+}
+.hrms-page .hrms-dark-section .hrms-light-panel .text-slate-300 { color: #475569 !important; }
+.hrms-page .hrms-dark-section .hrms-light-panel .text-slate-400 { color: #94a3b8 !important; }
+.hrms-page .hrms-dark-section .hrms-light-panel .text-slate-500 { color: #64748b !important; }
+.hrms-page .hrms-dark-section .hrms-light-panel .text-slate-600 { color: #475569 !important; }
+.hrms-page .hrms-dark-section .hrms-light-panel .text-slate-700 { color: #334155 !important; }
+
+/* More noticeable motion: ambient hero glow, moving grid, chart bars and CTAs. */
+@keyframes hrms-orb-drift {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); }
+  50% { transform: translate3d(-18px,16px,0) scale(1.08); }
+}
+@keyframes hrms-grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 54px 54px, -54px -54px; }
+}
+@keyframes hrms-bar-rise {
+  from { opacity: .35; transform: scaleY(.08); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes hrms-cta-sheen {
+  0% { transform: translateX(-150%) skewX(-18deg); }
+  55%, 100% { transform: translateX(230%) skewX(-18deg); }
+}
+@keyframes hrms-panel-enter {
+  from { opacity: 0; transform: translate3d(0,18px,0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+}
+.hrms-page .hrms-orb { will-change: transform; }
+.hrms-page .hrms-orb-primary { animation: hrms-orb-drift 11s ease-in-out infinite; }
+.hrms-page .hrms-orb-secondary { animation: hrms-orb-drift 14s ease-in-out infinite reverse; }
+.hrms-page .hrms-grid-drift {
+  background-size: 54px 54px;
+  animation: hrms-grid-pan 24s linear infinite;
+}
+.hrms-page .hrms-hero-inner > div:first-child {
+  animation: hrms-panel-enter .85s cubic-bezier(.2,.7,.25,1) both;
+}
+.hrms-page .hrms-preview > div:nth-child(2) {
+  animation: hrms-panel-enter 1s .12s cubic-bezier(.2,.7,.25,1) both;
+}
+.hrms-page .hrms-preview .flex.h-24.items-end > div > div,
+.hrms-page .hrms-preview .sm\\:h-28.flex.h-24.items-end > div > div {
+  transform-origin: bottom;
+  animation: hrms-bar-rise .9s cubic-bezier(.2,.75,.25,1) both;
+}
+.hrms-page .hrms-preview .flex.h-24.items-end > div:nth-child(2) > div { animation-delay: 60ms; }
+.hrms-page .hrms-preview .flex.h-24.items-end > div:nth-child(3) > div { animation-delay: 120ms; }
+.hrms-page .hrms-preview .flex.h-24.items-end > div:nth-child(4) > div { animation-delay: 180ms; }
+.hrms-page .hrms-preview .flex.h-24.items-end > div:nth-child(5) > div { animation-delay: 240ms; }
+.hrms-page .hrms-preview .flex.h-24.items-end > div:nth-child(6) > div { animation-delay: 300ms; }
+.hrms-page .hrms-preview .flex.h-24.items-end > div:nth-child(7) > div { animation-delay: 360ms; }
+.hrms-page .hrms-animated-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hrms-page .hrms-animated-cta::after {
+  position: absolute;
+  inset: -30% auto -30% -35%;
+  width: 28%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.58), transparent);
+  animation: hrms-cta-sheen 4.8s ease-in-out infinite;
+}
+.hrms-page .hrms-card:hover .grid.h-12,
+.hrms-page .hrms-card:hover .grid.h-11 {
+  transform: translateY(-2px) rotate(-4deg);
+}
+.hrms-page .hrms-card .grid.h-12,
+.hrms-page .hrms-card .grid.h-11 {
+  transition: transform .3s cubic-bezier(.2,.75,.25,1);
+}
+@supports (animation-timeline: view()) {
+  .hrms-page .hrms-reveal {
+    animation: hrms-rise-in 1s cubic-bezier(.2,.7,.25,1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 32%;
+  }
+}
+@media (max-width: 640px) {
+  .hrms-page .hrms-grid-drift { animation-duration: 36s; }
+  .hrms-page .hrms-animated-cta::after { animation-duration: 6s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hrms-page .hrms-orb,
+  .hrms-page .hrms-grid-drift,
+  .hrms-page .hrms-hero-inner > div:first-child,
+  .hrms-page .hrms-preview > div:nth-child(2),
+  .hrms-page .hrms-preview .flex.h-24.items-end > div > div,
+  .hrms-page .hrms-animated-cta::after {
+    animation: none !important;
+  }
+  .hrms-page .hrms-card .grid.h-12,
+  .hrms-page .hrms-card .grid.h-11 { transition: none !important; }
+}
