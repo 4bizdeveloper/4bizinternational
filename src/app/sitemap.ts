@@ -34,6 +34,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/hrms-software-uae-india/`,
+      lastModified: new Date('2026-12-24'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/product/invoicing/`, 
       lastModified: new Date('2026-11-24'),
       changeFrequency: 'weekly',
