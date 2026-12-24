@@ -19,10 +19,10 @@ const PAGE_URL = `${SITE_URL}/product`;
 export const metadata: Metadata = {
   title: "Enterprise Software Products & Business Solutions | 4Biz International",
   description:
-    "Explore enterprise software products engineered by 4Biz International. Discover 4Biz Invoicing—our cloud billing, automated tax compliance, and multi-currency invoicing platform built for growing businesses in the UAE and globally.",
+    "Explore 4Biz Invoicing and 4Biz HRMS from 4Biz International. Discover business software for UAE VAT e-invoicing, employee attendance, leave, AED and INR payroll, and workforce management.",
   keywords: [
     "4Biz International products",
-    "4Biz Invoicing",
+    "4Biz Invoicing",\n    "4Biz HRMS",\n    "HRMS software UAE",\n    "HRMS software Dubai",\n    "HRMS software India",\n    "HR and payroll software UAE",
     "cloud invoicing software UAE",
     "enterprise billing software Dubai",
     "VAT compliant invoicing software",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     siteName: "4Biz International",
     title: "Enterprise Software Products & Cloud Solutions | 4Biz International",
     description:
-      "Purpose-built business software by 4Biz International. Streamline billing, tax compliance, and financial operations with 4Biz Invoicing.",
+      "Purpose-built business software by 4Biz International, including 4Biz Invoicing and 4Biz HRMS for attendance, leave and payroll in the UAE and India.",
     images: [
       {
         url: `${SITE_URL}/products/4biz-invoicing-1.webp`,
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Enterprise Software Products | 4Biz International",
     description:
-      "Purpose-built business software by 4Biz International. Explore 4Biz Invoicing for automated cloud billing and VAT compliance.",
-    images: [`${SITE_URL}/products/4biz-invoicing-1.webp`],
+      "Explore 4Biz Invoicing and 4Biz HRMS: business billing, HR, attendance and payroll software from 4Biz International.",
+    images: [`${SITE_URL}/products/4biz-hrms-preview.svg`],
   },
 };
 
@@ -149,7 +149,7 @@ const FAQS = [
       "4Biz International develops cloud-native business software for operational efficiency, including 4Biz Invoicing for billing and tax workflows and 4Biz HRMS for employee attendance, leave, payroll and workforce management across the UAE and India.",
   },
   {
-    question: "Is 4Biz Invoicing compliant with UAE VAT and international tax standards?",
+    question: "What does 4Biz HRMS help businesses manage?",\n    answer: "4Biz HRMS brings employee attendance, leave, payroll in AED and INR, gratuity, employee documents, QR-verified HR letters, AI-powered employee self-service and recruitment workflows into one platform for UAE and India teams.",\n  },\n  {\n    question: "Is 4Biz Invoicing compliant with UAE VAT and international tax standards?",
     answer:
       "Yes. 4Biz Invoicing natively supports UAE Federal Tax Authority (FTA) VAT formatting, TRN validation, automated tax calculations, credit notes, and multi-currency billing for organizations operating across the GCC and international markets.",
   },
