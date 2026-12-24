@@ -182,9 +182,8 @@ body {
 .hrms-page .hrms-light-section :is(h1,h2,h3,h4,h5,h6,summary) {
   color: #111d39 !important;
 }
-.hrms-page .hrms-light-section :is(p,li,small) {
-  color: #334155;
-}
+/* Text inherits the light-section base unless a nested component (such as the
+   blue UAE information panel) explicitly declares its own foreground colour. */
 .hrms-page .hrms-light-section .text-slate-400,
 .hrms-page .hrms-light-section .text-slate-500 {
   color: #475569 !important;
