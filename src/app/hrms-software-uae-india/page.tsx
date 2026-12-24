@@ -1,0 +1,199 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  ArrowRight, ArrowUpRight, BadgeCheck, Banknote, Bot, BriefcaseBusiness,
+  CalendarCheck, Check, CheckCircle2, Clock3, FileCheck2, FileText, Globe2,
+  HeartHandshake, Laptop, LockKeyhole, MapPin, MessageCircle, ScanQrCode,
+  ShieldCheck, Smartphone, Sparkles, Users, Wallet, Workflow, Zap
+} from "lucide-react";
+
+const SITE_URL = "https://www.4bizinternational.com";
+const PAGE_URL = `${SITE_URL}/hrms-software-uae-india`;
+
+export const metadata: Metadata = {
+  title: "4Biz HRMS | HRMS Software for UAE, Dubai & India — HR & Payroll",
+  description: "4Biz HRMS is AI-powered HR and payroll software for UAE, Dubai and India companies. Manage mobile attendance, leave, AED & INR payroll, gratuity and QR-verified HR letters in one system. Request a free demo.",
+  keywords: [
+    "HRMS software UAE", "HRMS software Dubai", "HRMS software India",
+    "HR and payroll software UAE", "human resource management software",
+    "employee attendance management software", "payroll management software UAE",
+    "leave management system", "AI-powered HRMS software",
+    "multi-branch HRMS software", "employee self-service portal",
+    "end-of-service gratuity software"
+  ],
+  alternates: { canonical: PAGE_URL },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  openGraph: {
+    type: "website", url: PAGE_URL, siteName: "4Biz International",
+    locale: "en_AE",
+    title: "4Biz HRMS | One HR & Payroll System for UAE and India",
+    description: "Bring attendance, leave, payroll, employee self-service and AI-powered HR support together with 4Biz HRMS.",
+    images: [{ url: "/products/4biz-hrms-preview.svg", width: 1200, height: 800, alt: "4Biz HRMS workforce management dashboard preview" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "4Biz HRMS | HRMS Software for UAE, Dubai & India",
+    description: "One connected HR platform for mobile attendance, AED and INR payroll, leave, gratuity and AI employee support.",
+    images: ["/products/4biz-hrms-preview.svg"]
+  }
+};
+
+const features = [
+  { icon: CalendarCheck, number: "01", title: "Employee attendance management", text: "See the working day clearly, from mobile check-ins to the monthly attendance calendar.", points: ["Phone check-in with time and location", "Shift, break and late marking", "Automatic check-in and check-out reminders", "Attendance corrections routed for approval"] },
+  { icon: BriefcaseBusiness, number: "02", title: "Leave management for UAE & India", text: "Give employees a live view of their leave balance and keep approvals moving.", points: ["Annual, sick, maternity and other leave types", "Live balance before a request is submitted", "Mobile leave requests and manager approvals", "Paid and unpaid days reflected in payroll"] },
+  { icon: Wallet, number: "03", title: "Payroll management in AED & INR", text: "Run monthly payroll through a guided process, with checks before payslips are released.", points: ["Automatic part-month salary calculations", "Paid and unpaid leave synchronization", "Salary advance repayments and deductions", "Pre-release checks and branded PDF payslips"] },
+  { icon: Banknote, number: "04", title: "Gratuity, advances & expenses", text: "Keep employee financial items together from monthly claims to final settlement.", points: ["Gratuity accrued to date", "Final settlement statements", "Expense claims with receipt uploads", "Salary advances and automatic repayments"] },
+  { icon: ScanQrCode, number: "05", title: "HR letters with QR verification", text: "Create official employee letters on company letterhead and make authenticity easy to check.", points: ["20 types of HR letters", "Salary certificates, NOCs and experience letters", "One-page PDF documents", "Scannable QR code for third-party verification"] },
+  { icon: FileCheck2, number: "06", title: "Employee documents & asset records", text: "Keep essential employee information and renewal dates visible to the people responsible.", points: ["Employee profiles and photographs", "Passport, visa and contract records", "Alerts before documents expire", "Company asset register"] },
+  { icon: Users, number: "07", title: "Hiring to leaving — full lifecycle", text: "Connect recruitment and onboarding with the employee journey that follows.", points: ["Job openings and candidate applications", "AI-assisted CV screening and first interviews", "Offer letters and digital acceptance", "Onboarding, probation, reviews, transfers and exits"] },
+  { icon: Smartphone, number: "08", title: "Employee self-service portal", text: "A personal HR workspace that opens in a phone browser, without an app-store download.", points: ["Today’s attendance and leave balance", "Payslips, HR letters and requests", "Alerts and reminders on the phone", "Add the portal to the home screen"] },
+  { icon: Bot, number: "09", title: "AI-powered HR assistant", text: "Employees can ask everyday HR questions in plain language and get answers from their own records.", points: ["Built into the employee portal", "Answers questions such as “How many leave days do I have?”", "Reduces repetitive HR enquiries", "AI interview scoring and candidate insights"] },
+  { icon: Globe2, number: "10", title: "Multi-branch UAE & India operations", text: "Manage teams in both countries with local settings for each office and branch.", points: ["Separate time zones and AED / INR currencies", "Branch-specific holidays and calendars", "Country-specific leave and gratuity rules", "One consolidated view for leadership"] },
+  { icon: MessageCircle, number: "11", title: "Announcements & employee engagement", text: "Keep teams informed and make it easier for people to share feedback.", points: ["Announcements with read confirmation", "Anonymous surveys and suggestion box", "Birthdays and work anniversaries", "A shared channel for company updates"] },
+  { icon: ShieldCheck, number: "12", title: "Dashboards, reports & access controls", text: "Give every role the information it needs while keeping sensitive records appropriately restricted.", points: ["HR dashboard, manager team view and owner overview", "Spreadsheet exports for accounts and auditors", "Role-based access permissions", "Two-step admin sign-in and change audit trail"] }
+];
+
+const faqs = [
+  ["What is HRMS software?", "HRMS (Human Resource Management Software) is a unified digital system for employee records, attendance, leave, payroll, documents and HR letters. It replaces disconnected spreadsheets with coordinated workflows and self-service for employees, managers, HR teams and business owners."],
+  ["Which HRMS software is suitable for small businesses and companies in Dubai and the UAE?", "4Biz HRMS is designed for small businesses and multi-branch companies in Dubai, the wider UAE and India. It brings mobile attendance, UAE leave and gratuity tracking, AED payroll, document expiry alerts and QR-verified HR letters together, with employee access through a phone browser."],
+  ["Can 4Biz HRMS manage UAE and India employees together?", "Yes. 4Biz HRMS supports UAE and India teams in one system, with separate time zones, currencies (AED and INR), office holidays, leave policies and country-specific gratuity and settlement rules."],
+  ["How does the AI-powered HR assistant work?", "The AI HR assistant is built into the employee portal. Employees can ask questions in everyday language, such as how many leave days they have, and receive answers based on their own HR records."],
+  ["How does 4Biz HRMS handle payroll, deductions and AED / INR payslips?", "A guided monthly payroll process calculates part-month pay, synchronizes paid and unpaid leave, applies salary advance repayments and runs pre-release checks. Payslips can be issued as PDFs on company letterhead in AED or INR."],
+  ["Do employees need to download an app?", "No app-store download is required. Employees open the self-service portal in a mobile browser and can add it to their phone home screen for quick access to attendance, leave, payslips and HR letters."],
+  ["How are HR letters verified?", "Supported HR letters are generated as one-page PDFs on company letterhead with a scannable QR code. A recipient can scan the code to check that the letter is genuine."],
+  ["How does 4Biz HRMS protect employee and company information?", "The platform provides role-based access so users see information appropriate to their responsibilities. Administrative access includes two-step sign-in, and changes are recorded in an audit trail."],
+  ["Can accounts teams and auditors export payroll and attendance data?", "Yes. Authorized accounts and audit users can export payroll and attendance information in spreadsheet formats for reconciliation and review."],
+  ["Does 4Biz HRMS support multiple branches?", "Yes. Offices and branches can have their own holiday calendars, time-zone settings and applicable country rules, while leadership retains a consolidated view across the organization."],
+  ["How much does HRMS software cost in Dubai and the UAE?", "Pricing depends on employee count, active branches and the modules required, such as UAE-only, India-only or dual-country payroll. 4Biz International provides a tailored quote after understanding your organization’s requirements."],
+  ["What is the difference between HRIS and HRMS?", "An HRIS typically focuses on storing employee information and core HR records. An HRMS extends that foundation into workforce operations such as attendance, leave, payroll, employee self-service, HR documents and settlements."]
+] as const;
+
+const roles = [
+  { title: "Employees", icon: Smartphone, text: "Check in and out, request leave, upload expense receipts, view payslips, request letters and ask the AI HR assistant." },
+  { title: "Managers", icon: Users, text: "Review daily attendance, approve leave and handle attendance corrections from mobile or desktop." },
+  { title: "HR teams", icon: BriefcaseBusiness, text: "Manage profiles, documents, expiry alerts, leave rules, payroll, letters and hiring-to-exit workflows." },
+  { title: "Accounts & auditors", icon: FileText, text: "Export payroll and attendance figures for reconciliation, reporting and audit checks." },
+  { title: "Business owners", icon: Laptop, text: "See workforce summaries, salary costs and pending approvals, and make decisions while away from the desk." }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": SITE_URL + "/#organization", name: "4Biz International LLC", url: SITE_URL },
+    { "@type": "WebPage", "@id": PAGE_URL + "#webpage", url: PAGE_URL, name: "4Biz HRMS | HRMS Software for UAE, Dubai & India", description: "AI-powered HR and payroll software for companies operating in the UAE and India.", inLanguage: "en", isPartOf: { "@id": SITE_URL + "/#website" } },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Products", item: SITE_URL + "/product/" },
+      { "@type": "ListItem", position: 3, name: "4Biz HRMS", item: PAGE_URL }
+    ]},
+    { "@type": "SoftwareApplication", "@id": PAGE_URL + "#software", name: "4Biz HRMS", applicationCategory: "BusinessApplication", operatingSystem: "Web browser, mobile browser", description: "Human resource management software for attendance, leave, payroll, gratuity, employee documents, HR letters and AI-assisted employee self-service across the UAE and India.", url: PAGE_URL, image: SITE_URL + "/products/4biz-hrms-preview.svg", offers: { "@type": "Offer", price: "0", priceCurrency: "AED", description: "Request a tailored demonstration and quotation; subscription pricing is customized." }, publisher: { "@id": SITE_URL + "/#organization" }, areaServed: [{ "@type": "Country", name: "United Arab Emirates" }, { "@type": "Country", name: "India" }] },
+    { "@type": "FAQPage", "@id": PAGE_URL + "#faq", mainEntity: faqs.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }
+  ]
+};
+
+function SectionEyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-blue-700">{children}</p>;
+}
+
+export default function HrmsProductPage() {
+  return (
+    <main id="main-content" className="w-full overflow-x-clip bg-[#f7f9ff] text-[#14213d]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <nav aria-label="Breadcrumb" className="sr-only"><ol><li><Link href="/">Home</Link></li><li><Link href="/product/">Products</Link></li><li aria-current="page">4Biz HRMS</li></ol></nav>
+
+      <section className="relative isolate overflow-hidden bg-[#07112d] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)", backgroundSize: "54px 54px" }} />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-[34rem] w-[34rem] rounded-full bg-blue-600/30 blur-[110px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 left-0 h-[28rem] w-[40rem] rounded-full bg-cyan-500/15 blur-[100px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-[1.03fr_.97fr] lg:gap-10 lg:px-12 lg:pb-28 lg:pt-40">
+          <div className="max-w-2xl">
+            <Link href="/product/" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-200 transition-colors hover:text-white"><ArrowRight className="h-4 w-4 rotate-180" /> All products</Link>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-semibold tracking-wide text-cyan-100"><Sparkles className="h-4 w-4" /> AI-POWERED HR • UAE & INDIA</div>
+            <h1 className="max-w-3xl text-[clamp(2.5rem,6vw,5.2rem)] font-semibold leading-[1.04] tracking-[-.045em]">HR that moves with <span className="bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 bg-clip-text text-transparent">your people.</span></h1>
+            <p className="mt-6 text-lg font-medium text-blue-100 sm:text-xl">People. Process. Progress.</p>
+            <p className="mt-4 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">One connected HRMS for companies in the UAE, Dubai and India. Bring attendance, leave, AED and INR payroll, employee documents and everyday HR requests into one clear workspace.</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact/" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-cyan-300 px-7 py-3.5 text-sm font-bold text-[#07112d] shadow-[0_12px_36px_rgba(34,211,238,.2)] transition-transform hover:-translate-y-0.5 hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">Request a free demo <ArrowUpRight className="h-4 w-4" /></Link>
+              <a href="#hrms-features" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[.06] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">Explore features <ArrowRight className="h-4 w-4" /></a>
+            </div>
+            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-300" /> No app-store download</span>
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-300" /> AED & INR payroll</span>
+              <span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-cyan-300" /> Built for multiple branches</span>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[610px]">
+            <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-blue-500/25 via-cyan-300/10 to-violet-500/20 blur-2xl" />
+            <div className="relative overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#f8faff] p-3 text-[#15213b] shadow-[0_35px_100px_rgba(0,0,0,.4)] sm:rounded-[2rem] sm:p-4">
+              <div className="flex items-center justify-between border-b border-slate-200 px-2 pb-3">
+                <div className="flex items-center gap-2"><span className="grid h-8 w-8 place-items-center rounded-xl bg-blue-700 text-sm font-black text-white">4b</span><span className="text-sm font-bold">4biz <span className="font-normal text-slate-500">HRMS</span></span></div>
+                <div className="flex items-center gap-2"><span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">● SYSTEM LIVE</span><span className="h-8 w-8 rounded-full bg-slate-100" /></div>
+              </div>
+              <div className="grid grid-cols-[42px_1fr] gap-3 pt-3">
+                <div className="flex flex-col items-center gap-4 rounded-xl bg-[#edf2ff] py-4 text-blue-700"><Workflow className="h-4 w-4" /><Users className="h-4 w-4" /><CalendarCheck className="h-4 w-4" /><Wallet className="h-4 w-4" /><FileText className="h-4 w-4" /></div>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Company overview</p><p className="mt-1 text-base font-bold sm:text-lg">Good morning, team</p></div><span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-semibold text-slate-600">December overview⌄</span></div>
+                  <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {[["TEAM MEMBERS","128"],["PRESENT TODAY","116"],["ON LEAVE","08"],["PENDING","04"]].map(([label,value],i)=><div key={label} className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[9px] font-semibold tracking-wide text-slate-400">{label}</p><p className="mt-1 text-xl font-bold tracking-tight">{value}</p><span className={i===1?"text-[9px] font-semibold text-emerald-600":"text-[9px] text-slate-400"}>{i===1?"↑ Attendance":"Team snapshot"}</span></div>)}
+                  </div>
+                  <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+                    <div className="flex items-center justify-between"><p className="text-xs font-bold">Attendance overview</p><span className="text-[10px] font-semibold text-blue-700">This week</span></div>
+                    <div className="mt-4 flex h-24 items-end gap-2 sm:h-28">{[52,78,65,92,73,86,61,96,76,88,69,82,95,72].map((h,i)=><div key={i} className="flex flex-1 flex-col justify-end"><div className={i===7?"rounded-t-md bg-cyan-500":"rounded-t-md bg-blue-600/80"} style={{height:`${h}%`}} /></div>)}</div>
+                    <div className="mt-2 flex justify-between text-[9px] text-slate-400"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+                  </div>
+                  <div className="mt-3 grid grid-cols-2 gap-2">
+                    <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-400">PAYROLL SNAPSHOT</p><p className="mt-1 text-lg font-bold">AED 137,500</p><p className="text-[9px] text-slate-500">Monthly salary bill</p></div>
+                    <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold text-slate-400">AI HR ASSISTANT</p><p className="mt-1 flex items-center gap-1 text-sm font-bold text-blue-700"><Bot className="h-4 w-4" /> Ready to help</p><p className="text-[9px] text-slate-500">Answers from employee records</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -left-4 top-[28%] hidden rounded-2xl border border-white/15 bg-[#14264b]/95 p-4 text-white shadow-xl sm:block"><p className="text-[10px] text-blue-200">AI interview score</p><p className="mt-1 text-2xl font-bold">82<span className="text-sm text-blue-200">/100</span></p><p className="text-[10px] text-emerald-300">Strong match</p></div>
+            <div className="absolute -bottom-6 -right-3 hidden rounded-2xl border border-white/15 bg-[#14264b]/95 p-4 text-white shadow-xl sm:block"><p className="text-[10px] text-blue-200">HR letters</p><p className="mt-1 flex items-center gap-2 text-sm font-bold"><BadgeCheck className="h-5 w-5 text-cyan-300" /> QR verified</p></div>
+            <p className="mt-5 text-center text-[10px] tracking-wide text-slate-400">Illustrative interface preview • Sample figures shown for demonstration</p>
+          </div>
+        </div>
+        <div className="relative border-t border-white/10 bg-white/[.035]"><div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-5 py-6 sm:grid-cols-4 sm:px-8 lg:px-12"><div><p className="text-xs text-slate-400">COUNTRIES</p><p className="mt-1 font-semibold">UAE + India</p></div><div><p className="text-xs text-slate-400">CURRENCIES</p><p className="mt-1 font-semibold">AED + INR</p></div><div><p className="text-xs text-slate-400">ACCESS</p><p className="mt-1 font-semibold">Phone + desktop</p></div><div><p className="text-xs text-slate-400">EMPLOYEE APP</p><p className="mt-1 font-semibold">Browser-based</p></div></div></div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20 lg:px-12 lg:py-28">
+        <div><SectionEyebrow>One connected workspace</SectionEyebrow><h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-tight text-[#111d39] sm:text-4xl lg:text-5xl">Less chasing paperwork. More time for people.</h2></div>
+        <div className="max-w-3xl"><p className="text-lg leading-8 text-slate-600">Managing a growing team across offices should not mean juggling paper registers, chat messages and payroll spreadsheets. 4Biz HRMS brings employee attendance, leave, payroll, documents and everyday requests into one cloud-based human resource management system.</p><p className="mt-5 text-base leading-8 text-slate-600">Employees can handle routine tasks from their phone. Managers can review requests wherever they are. HR teams get a connected view of the employee lifecycle, while owners can see workforce activity without waiting for a manual update.</p><div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3"><div className="rounded-2xl border border-slate-200 bg-white p-4"><Zap className="h-5 w-5 text-blue-700" /><p className="mt-3 font-semibold">Fewer manual steps</p><p className="mt-1 text-sm leading-6 text-slate-500">Keep routine processes moving.</p></div><div className="rounded-2xl border border-slate-200 bg-white p-4"><Clock3 className="h-5 w-5 text-blue-700" /><p className="mt-3 font-semibold">Clearer daily view</p><p className="mt-1 text-sm leading-6 text-slate-500">Know what needs attention.</p></div><div className="rounded-2xl border border-slate-200 bg-white p-4"><HeartHandshake className="h-5 w-5 text-blue-700" /><p className="mt-3 font-semibold">Better self-service</p><p className="mt-1 text-sm leading-6 text-slate-500">Give employees direct access.</p></div></div></div>
+      </section>
+
+      <section id="hrms-features" className="scroll-mt-24 bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="max-w-3xl"><SectionEyebrow>One system. The work that matters.</SectionEyebrow><h2 className="text-3xl font-semibold tracking-tight text-[#111d39] sm:text-4xl lg:text-5xl">Everything your HR team needs, connected.</h2><p className="mt-5 text-lg leading-8 text-slate-600">From the first candidate conversation to the final settlement, bring the everyday work of managing people into one practical platform.</p></div>
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{features.map(({icon:Icon,number,title,text,points})=><article key={number} className="group rounded-3xl border border-slate-200 bg-[#fbfcff] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-[0_18px_50px_rgba(30,64,175,.09)] sm:p-7"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white"><Icon className="h-5 w-5" /></span><span className="text-4xl font-light tracking-tight text-slate-200">{number}</span></div><h3 className="mt-6 text-xl font-semibold tracking-tight text-[#172440]">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{text}</p><ul className="mt-5 space-y-2.5">{points.map(point=><li key={point} className="flex gap-2.5 text-sm leading-6 text-slate-600"><Check className="mt-1 h-4 w-4 shrink-0 text-blue-700" />{point}</li>)}</ul></article>)}</div>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-[#09152f] py-20 text-white sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12">
+          <div><SectionEyebrow>Recruitment with AI</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">A more considered first step in hiring.</h2><p className="mt-5 max-w-xl text-base leading-8 text-slate-300">Bring candidate screening and interview workflows into the same HR workspace. AI-assisted CV reviews help surface relevant experience, while interview insights give your team a structured starting point for human decision-making.</p><ul className="mt-8 space-y-4 text-sm text-slate-200">{["Review and score CVs against role requirements","Invite shortlisted candidates to an AI-assisted first interview","See strengths, concerns and interview transcripts","Keep interview rounds, offers and joining steps connected"].map(x=><li key={x} className="flex gap-3"><CheckCircle2 className="h-5 w-5 shrink-0 text-cyan-300" />{x}</li>)}</ul><p className="mt-6 text-xs leading-6 text-slate-400">AI outputs are decision-support information. Hiring decisions remain with your people.</p></div>
+          <div className="rounded-[2rem] border border-white/10 bg-white/[.06] p-5 shadow-2xl sm:p-8"><div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="text-xs text-blue-200">CANDIDATE REVIEW</p><p className="mt-1 text-lg font-semibold">Interview insights</p></div><span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Review ready</span></div><div className="mt-6 rounded-2xl bg-white p-5 text-[#172440]"><div className="flex items-start justify-between gap-4"><div><p className="text-xs font-semibold text-slate-400">AI INTERVIEW RESULT</p><p className="mt-2 text-3xl font-bold">82<span className="text-base font-medium text-slate-400">/100</span></p><p className="mt-1 text-sm font-semibold text-emerald-700">Strong match</p></div><div className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-50 text-blue-700"><Bot className="h-6 w-6" /></div></div><div className="mt-5 space-y-3"><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full w-[82%] rounded-full bg-blue-600" /></div><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-slate-50 p-3"><p className="text-xs font-bold text-slate-700">Strengths</p><p className="mt-2 text-xs leading-5 text-slate-500">Relevant experience · Clear communication · Role knowledge</p></div><div className="rounded-xl bg-slate-50 p-3"><p className="text-xs font-bold text-slate-700">Review points</p><p className="mt-2 text-xs leading-5 text-slate-500">Availability · Notice period · Follow-up questions</p></div></div></div></div><p className="mt-4 text-center text-xs text-slate-400">Illustrative candidate data — not a real applicant assessment.</p></div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-12 lg:py-28">
+        <div className="order-2 grid grid-cols-2 gap-3 lg:order-1"><div className="rounded-3xl bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white sm:p-8"><MapPin className="h-6 w-6 text-blue-200" /><p className="mt-8 text-xs font-semibold tracking-widest text-blue-200">UNITED ARAB EMIRATES</p><p className="mt-2 text-4xl font-bold">AED</p><ul className="mt-5 space-y-2 text-sm leading-6 text-blue-100"><li>• UAE leave settings</li><li>• Gratuity tracking</li><li>• Branch holidays</li><li>• Payslips in AED</li></ul></div><div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><MapPin className="h-6 w-6 text-blue-700" /><p className="mt-8 text-xs font-semibold tracking-widest text-slate-500">INDIA</p><p className="mt-2 text-4xl font-bold text-[#172440]">INR</p><ul className="mt-5 space-y-2 text-sm leading-6 text-slate-600"><li>• India leave settings</li><li>• Local holidays</li><li>• Country-specific rules</li><li>• Payslips in INR</li></ul></div></div>
+        <div className="order-1 lg:order-2"><SectionEyebrow>Built for UAE + India</SectionEyebrow><h2 className="text-3xl font-semibold leading-tight tracking-tight text-[#111d39] sm:text-4xl lg:text-5xl">Two countries. One HR workspace.</h2><p className="mt-5 text-base leading-8 text-slate-600">If your organization operates in the UAE and India, you should not have to maintain separate HR platforms just to respect local working practices. 4Biz HRMS brings both teams together while keeping country and branch settings distinct.</p><div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white"><div className="grid grid-cols-[.8fr_1fr_1fr] gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-bold text-slate-500"><span>AREA</span><span>UAE</span><span>INDIA</span></div>{[["Payroll","AED payslips","INR payslips"],["Leave & holidays","UAE leave settings","India leave settings"],["Settlements","Gratuity tracking","Country-specific rules"],["Records","Visa & passport alerts","Employee records"]].map(row=><div key={row[0]} className="grid grid-cols-[.8fr_1fr_1fr] gap-2 border-b border-slate-100 px-4 py-3 text-xs leading-5 last:border-0 sm:text-sm"><span className="font-semibold text-slate-800">{row[0]}</span><span className="text-slate-600">{row[1]}</span><span className="text-slate-600">{row[2]}</span></div>)}</div><p className="mt-3 text-xs leading-5 text-slate-500">Country-specific workflows are configured separately. Confirm your organization’s applicable statutory requirements during implementation.</p></div>
+      </section>
+
+      <section className="bg-[#eef3ff] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="max-w-3xl"><SectionEyebrow>Designed around real work</SectionEyebrow><h2 className="text-3xl font-semibold tracking-tight text-[#111d39] sm:text-4xl lg:text-5xl">A useful view for every role.</h2><p className="mt-5 text-lg leading-8 text-slate-600">Give each person the tools and information that fit the work they do, without losing sight of the bigger picture.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{roles.map(({title,icon:Icon,text})=><article key={title} className="rounded-2xl border border-white bg-white p-6 shadow-sm"><span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon className="h-5 w-5" /></span><h3 className="mt-5 text-lg font-semibold text-[#172440]">{title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{text}</p></article>)}</div></div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28"><div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]"><div><SectionEyebrow>Where it fits</SectionEyebrow><h2 className="text-3xl font-semibold tracking-tight text-[#111d39] sm:text-4xl">Made for teams with people to look after.</h2><p className="mt-5 text-base leading-8 text-slate-600">From a single office to a network of branches, the platform supports the day-to-day HR needs of different operating environments.</p></div><div className="grid gap-3 sm:grid-cols-2">{[{t:"Small & medium businesses",d:"Browser-based employee access without app-store friction."},{t:"Retail & hospitality",d:"Shift visibility, breaks, late marking and branch calendars."},{t:"Trading, logistics & distribution",d:"Mobile check-ins, expense receipts and central employee records."},{t:"Contracting & field services",d:"Attendance corrections, document expiry alerts and advances."},{t:"Corporate & professional services",d:"Lifecycle HR, self-service, QR letters and audit-ready exports."}].map(x=><div key={x.t} className="rounded-2xl border border-slate-200 p-5"><h3 className="font-semibold text-[#172440]">{x.t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{x.d}</p></div>)}</div></div></section>
+
+      <section className="bg-[#09152f] py-20 text-white sm:py-24"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12"><div className="max-w-3xl"><SectionEyebrow>Why 4Biz HRMS</SectionEyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">Not another disconnected HR tool.</h2><p className="mt-5 text-lg leading-8 text-slate-300">Bring the essentials together instead of stitching together country-specific apps, manual spreadsheets and employee paperwork.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[{i:Globe2,t:"UAE + India readiness",d:"Separate local settings and currencies in one system."},{i:Smartphone,t:"No mandatory app install",d:"Employees access their workspace through a mobile browser."},{i:Bot,t:"AI in the employee journey",d:"An assistant for everyday questions and recruitment support."},{i:ScanQrCode,t:"Verifiable HR letters",d:"QR codes help recipients validate official employee letters."},{i:ShieldCheck,t:"Role-based access",d:"Permissions, two-step admin sign-in and change history."},{i:Workflow,t:"Connected HR lifecycle",d:"Recruitment, onboarding, attendance, payroll and exit workflows."}].map(({i:Icon,t,d})=><div key={t} className="rounded-2xl border border-white/10 bg-white/[.055] p-6"><Icon className="h-6 w-6 text-cyan-300" /><h3 className="mt-4 font-semibold">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{d}</p></div>)}</div></div></section>
+
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:px-12 lg:py-28"><div><SectionEyebrow>HRMS or HRIS?</SectionEyebrow><h2 className="text-3xl font-semibold tracking-tight text-[#111d39] sm:text-4xl">More than employee records.</h2><p className="mt-5 text-base leading-8 text-slate-600">An HRIS is commonly centered on employee information. An HRMS extends that foundation into the workflows that keep a workforce moving.</p></div><div className="overflow-hidden rounded-2xl border border-slate-200 bg-white"><div className="grid grid-cols-[.8fr_1fr_1fr] gap-2 bg-slate-900 px-4 py-4 text-xs font-bold text-white sm:text-sm"><span>CAPABILITY</span><span>HRIS</span><span>4BIZ HRMS</span></div>{[["Core focus","Employee records","Records + workforce operations"],["Attendance & leave","Basic or add-on tools","Mobile check-in, shifts and leave"],["Payroll","Often separate","Guided AED / INR payroll"],["Employee experience","Primarily admin-led","Self-service, AI assistant and letters"]].map(row=><div key={row[0]} className="grid grid-cols-[.8fr_1fr_1fr] gap-2 border-b border-slate-100 px-4 py-4 text-xs leading-5 last:border-0 sm:text-sm"><span className="font-semibold text-[#172440]">{row[0]}</span><span className="text-slate-500">{row[1]}</span><span className="font-medium text-blue-800">{row[2]}</span></div>)}</div></section>
+
+      <section id="faq" className="scroll-mt-24 bg-white py-20 sm:py-24"><div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.7fr_1.3fr] lg:gap-20 lg:px-12"><div><SectionEyebrow>Frequently asked questions</SectionEyebrow><h2 className="text-3xl font-semibold tracking-tight text-[#111d39] sm:text-4xl">Straight answers about 4Biz HRMS.</h2><p className="mt-5 text-base leading-8 text-slate-600">Learn how the platform supports HR teams and employees across the UAE and India.</p></div><div className="divide-y divide-slate-200 border-y border-slate-200">{faqs.map(([q,a],i)=><details key={q} className="group py-5" open={i===0}><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-left text-base font-semibold text-[#172440] marker:hidden [&::-webkit-details-marker]:hidden">{q}<span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700 transition-transform group-open:rotate-45"><span className="text-xl font-normal">+</span></span></summary><p className="max-w-3xl pt-4 pr-10 text-sm leading-7 text-slate-600">{a}</p></details>)}</div></div></section>
+
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#102c70] via-[#123d91] to-[#071b46] py-20 text-white sm:py-24"><div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-36 h-96 w-96 rounded-full bg-cyan-400/20 blur-[100px]" /><div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12"><div className="max-w-2xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-cyan-200">Bring your people operations together</p><h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">See what a clearer HR day could look like.</h2><p className="mt-5 text-base leading-8 text-blue-100">Tell us about your team, locations and payroll needs. Our team will walk you through the relevant 4Biz HRMS workflows and prepare a tailored proposal.</p></div><div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col"><Link href="/contact/" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-cyan-300 px-7 py-4 text-sm font-bold text-[#07112d] transition-colors hover:bg-cyan-200">Book a free demo <ArrowUpRight className="h-4 w-4" /></Link><Link href="/contact/" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10">Request a custom quote <ArrowRight className="h-4 w-4" /></Link></div></div></section>
+    </main>
+  );
+}
