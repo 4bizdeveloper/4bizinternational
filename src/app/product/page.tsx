@@ -22,7 +22,12 @@ export const metadata: Metadata = {
     "Explore 4Biz Invoicing and 4Biz HRMS from 4Biz International. Discover business software for UAE VAT e-invoicing, employee attendance, leave, AED and INR payroll, and workforce management.",
   keywords: [
     "4Biz International products",
-    "4Biz Invoicing",\n    "4Biz HRMS",\n    "HRMS software UAE",\n    "HRMS software Dubai",\n    "HRMS software India",\n    "HR and payroll software UAE",
+    "4Biz Invoicing",
+    "4Biz HRMS",
+    "HRMS software UAE",
+    "HRMS software Dubai",
+    "HRMS software India",
+    "HR and payroll software UAE",
     "cloud invoicing software UAE",
     "enterprise billing software Dubai",
     "VAT compliant invoicing software",
