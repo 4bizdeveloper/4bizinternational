@@ -12,6 +12,62 @@ import {
 const SITE_URL = "https://www.4bizinternational.com";
 const PAGE_URL = `${SITE_URL}/product/hrms-software-uae-india-global/`;
 
+/* ============================================================
+   IMAGE CONFIG — all assets are 1536x1024 px (3:2 PNG).
+   Change paths/alt/captions here only.
+   ============================================================ */
+const IMAGES = {
+  hero: {
+    src: "/products/hrms-hero.png",
+    alt: "4Biz HRMS global workforce management dashboard preview",
+    width: 1536,
+    height: 1024
+  },
+  dashboard: {
+    src: "/products/hrms-1.png",
+    alt: "4Biz HRMS dashboard concept showing employee attendance, multi-currency payroll, team analytics and HR actions",
+    width: 1536,
+    height: 1024,
+    captionLeft: "One connected view",
+    captionRight: "Attendance · Payroll · People operations"
+  },
+  workforce: {
+    src: "/products/hrms-2.png",
+    alt: "Illustration of a diverse global HR team working together with employee records and workforce tools",
+    width: 1536,
+    height: 1024,
+    caption: "One shared workspace for people, teams and managers"
+  },
+  roles: {
+    src: "/products/hrms-3.png",
+    alt: "Diverse global team collaborating with HRMS dashboards and employee records",
+    width: 1536,
+    height: 1024,
+    caption: "One shared workspace for people, teams and managers"
+  },
+  technology: {
+    src: "/products/hrms-4.png",
+    alt: "Modern global HR technology workspace with automation, employee access and security visual cues",
+    width: 1536,
+    height: 1024,
+    caption: "Connected HR workflows, from everyday tasks to secure employee records"
+  },
+  extra1: {
+    src: "/products/hrms-5.png",
+    alt: "Global HR team reviewing employee performance and workforce analytics",
+    width: 1536,
+    height: 1024,
+    caption: "People-first HR workflows"
+  },
+  extra2: {
+    src: "/products/hrms-6.png",
+    alt: "HR professionals collaborating on a unified HRMS platform",
+    width: 1536,
+    height: 1024,
+    caption: "Connected teams, connected data"
+  }
+} as const;
+
 export const metadata: Metadata = {
   title: "4Biz HRMS | Global HRMS Software for UAE, India & Worldwide — HR & Payroll",
   description:
@@ -48,10 +104,10 @@ export const metadata: Metadata = {
       "Bring attendance, leave, multi-currency payroll, employee self-service and AI-powered HR support together with 4Biz HRMS — built for global teams.",
     images: [
       {
-        url: "/products/4biz-hrms-preview.svg",
-        width: 1200,
-        height: 800,
-        alt: "4Biz HRMS global workforce management dashboard preview"
+        url: IMAGES.hero.src,
+        width: IMAGES.hero.width,
+        height: IMAGES.hero.height,
+        alt: IMAGES.hero.alt
       }
     ]
   },
@@ -60,7 +116,7 @@ export const metadata: Metadata = {
     title: "4Biz HRMS | Global HRMS Software for UAE, India & Worldwide",
     description:
       "One connected HR platform for mobile attendance, multi-currency payroll (AED, INR, USD, GBP, EUR), leave, gratuity and AI employee support.",
-    images: ["/products/4biz-hrms-preview.svg"]
+    images: [IMAGES.hero.src]
   }
 };
 
@@ -141,7 +197,7 @@ const jsonLd = {
       description:
         "Human resource management software for attendance, leave, multi-currency payroll, gratuity, employee documents, HR letters and AI-assisted employee self-service across global teams.",
       url: PAGE_URL,
-      image: `${SITE_URL}/products/4biz-hrms-preview.svg`,
+      image: `${SITE_URL}${IMAGES.hero.src}`,
       offers: {
         "@type": "Offer",
         description: "Subscription pricing is customized; request a tailored quotation."
@@ -300,11 +356,23 @@ export default function HrmsProductPage() {
         }
         .hrms-float { animation: hrmsFloatSlow 7s ease-in-out infinite; will-change: transform; }
         .hrms-orb { will-change: transform; }
-        .hrms-media {
-          position: relative; width: 100%; aspect-ratio: 3 / 2;
-          overflow: hidden; border-radius: 1.5rem;
+        .hrms-figure {
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          border-radius: 1.5rem;
+          background: transparent;
+          box-shadow: 0 18px 48px rgba(15, 35, 75, 0.10);
+          line-height: 0;
         }
-        .hrms-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hrms-figure img {
+          width: 100%;
+          height: auto;
+          display: block;
+        }
+        .hrms-figure figcaption {
+          line-height: 1.5;
+        }
         @media (prefers-reduced-motion: reduce) {
           .hrms-reveal, .hrms-reveal[data-visible="1"] { opacity: 1; transform: none; transition: none; }
           .hrms-float { animation: none; }
@@ -384,104 +452,16 @@ export default function HrmsProductPage() {
 
           <div className="hrms-preview relative mx-auto w-full max-w-[610px] hrms-float">
             <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-blue-500/25 via-cyan-300/10 to-violet-500/20 blur-2xl" />
-            <div className="hrms-light-panel relative overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#f8faff] p-3 text-[#15213b] shadow-[0_35px_100px_rgba(0,0,0,.4)] sm:rounded-[2rem] sm:p-4">
-              <div className="flex items-center justify-between border-b border-slate-200 px-2 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-blue-700 text-sm font-black text-white">4b</span>
-                  <span className="text-sm font-bold text-[#15213b]">
-                    4biz <span className="font-normal text-slate-600">HRMS</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800">
-                    ● SYSTEM LIVE
-                  </span>
-                  <span className="h-8 w-8 rounded-full bg-slate-100" />
-                </div>
-              </div>
-              <div className="grid grid-cols-[42px_1fr] gap-3 pt-3">
-                <div className="flex flex-col items-center gap-4 rounded-xl bg-[#edf2ff] py-4 text-blue-700">
-                  <Workflow className="h-4 w-4" />
-                  <Users className="h-4 w-4" />
-                  <CalendarCheck className="h-4 w-4" />
-                  <Wallet className="h-4 w-4" />
-                  <FileText className="h-4 w-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Company overview</p>
-                      <p className="mt-1 text-base font-bold text-[#15213b] sm:text-lg">Good morning, team</p>
-                    </div>
-                    <span className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-[10px] font-semibold text-slate-700">
-                      December overview⌄
-                    </span>
-                  </div>
-                  <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {[
-                      ["TEAM MEMBERS", "128"],
-                      ["PRESENT TODAY", "116"],
-                      ["ON LEAVE", "08"],
-                      ["PENDING", "04"]
-                    ].map(([label, value], i) => (
-                      <div key={label} className="rounded-xl border border-slate-200 bg-white p-3">
-                        <p className="text-[9px] font-semibold tracking-wide text-slate-500">{label}</p>
-                        <p className="mt-1 text-xl font-bold tracking-tight text-[#15213b]">{value}</p>
-                        <span className={i === 1 ? "text-[9px] font-semibold text-emerald-700" : "text-[9px] text-slate-500"}>
-                          {i === 1 ? "↑ Attendance" : "Team snapshot"}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-bold text-[#15213b]">Attendance overview</p>
-                      <span className="text-[10px] font-semibold text-blue-700">This week</span>
-                    </div>
-                    <div className="mt-4 flex h-24 items-end gap-2 sm:h-28">
-                      {[52, 78, 65, 92, 73, 86, 61, 96, 76, 88, 69, 82, 95, 72].map((h, i) => (
-                        <div key={i} className="flex flex-1 flex-col justify-end">
-                          <div
-                            className={i === 7 ? "rounded-t-md bg-cyan-500" : "rounded-t-md bg-blue-600/80"}
-                            style={{ height: `${h}%` }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-2 flex justify-between text-[9px] text-slate-500">
-                      <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
-                    </div>
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
-                    <div className="rounded-xl border border-slate-200 bg-white p-3">
-                      <p className="text-[10px] font-semibold text-slate-500">PAYROLL SNAPSHOT</p>
-                      <p className="mt-1 text-lg font-bold text-[#15213b]">$ 37,500</p>
-                      <p className="text-[9px] text-slate-600">Monthly salary bill</p>
-                    </div>
-                    <div className="rounded-xl border border-slate-200 bg-white p-3">
-                      <p className="text-[10px] font-semibold text-slate-500">AI HR ASSISTANT</p>
-                      <p className="mt-1 flex items-center gap-1 text-sm font-bold text-blue-700">
-                        <Bot className="h-4 w-4" /> Ready to help
-                      </p>
-                      <p className="text-[9px] text-slate-600">Answers from employee records</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative z-10 mt-3 flex flex-wrap justify-between gap-3 sm:mt-0">
-              <div className="rounded-2xl border border-white/20 bg-[#14264b]/95 px-4 py-3 text-white shadow-xl sm:absolute sm:-left-6 sm:top-[30%] sm:mt-0">
-                <p className="text-[10px] text-blue-200">AI interview score</p>
-                <p className="mt-0.5 text-2xl font-bold">82<span className="text-sm text-blue-200">/100</span></p>
-                <p className="text-[10px] text-emerald-300">Strong match</p>
-              </div>
-              <div className="rounded-2xl border border-white/20 bg-[#14264b]/95 px-4 py-3 text-white shadow-xl sm:absolute sm:-bottom-5 sm:-right-3 sm:mt-0">
-                <p className="text-[10px] text-blue-200">HR letters</p>
-                <p className="mt-0.5 flex items-center gap-2 text-sm font-bold">
-                  <BadgeCheck className="h-5 w-5 text-cyan-300" /> QR verified
-                </p>
-              </div>
+            <div className="hrms-figure relative rounded-[1.7rem] border border-white/15 shadow-[0_35px_100px_rgba(0,0,0,.4)] sm:rounded-[2rem]">
+              <Image
+                src={IMAGES.hero.src}
+                alt={IMAGES.hero.alt}
+                width={IMAGES.hero.width}
+                height={IMAGES.hero.height}
+                priority
+                sizes="(max-width: 768px) 100vw, 610px"
+                className="h-auto w-full"
+              />
             </div>
             <p className="mt-5 text-center text-[11px] tracking-wide text-slate-300">
               Illustrative interface preview • Sample figures shown for demonstration
@@ -537,20 +517,16 @@ export default function HrmsProductPage() {
       {/* ================= ROW 3: visual left / text right (zig-zag) ================= */}
       <section className="hrms-light-section bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-7 lg:grid-cols-2 lg:gap-14 lg:px-10">
-          <figure className="hrms-image-band hrms-dashboard-band hrms-reveal hrms-media order-2 lg:order-1">
+          <figure className="hrms-figure hrms-reveal order-2 lg:order-1">
             <Image
-              src="/products/hrms-dashboard-visual.png"
-              alt="4Biz HRMS dashboard concept showing employee attendance, multi-currency payroll, team analytics and HR actions"
-              width={1200}
-              height={800}
+              src={IMAGES.dashboard.src}
+              alt={IMAGES.dashboard.alt}
+              width={IMAGES.dashboard.width}
+              height={IMAGES.dashboard.height}
               sizes="(max-width: 768px) 100vw, 50vw"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-auto w-full"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-t from-[#07112d]/90 to-transparent px-5 py-4 text-xs font-medium text-white sm:text-sm">
-              <span>One connected view</span>
-              <span>Attendance · Payroll · People operations</span>
-            </figcaption>
           </figure>
           <div className="hrms-reveal order-1 lg:order-2">
             <SectionEyebrow>Global reach</SectionEyebrow>
@@ -694,19 +670,16 @@ export default function HrmsProductPage() {
 
       {/* ================= ROW 5: visual left / text right (zig-zag) ================= */}
       <section className="hrms-light-section mx-auto grid max-w-7xl gap-8 bg-[#f8fbff] px-4 py-12 sm:px-7 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-10 lg:py-16">
-        <figure className="hrms-reveal hrms-media order-2 lg:order-1">
+        <figure className="hrms-figure hrms-reveal order-2 lg:order-1">
           <Image
-            src="/products/hrms-workforce-team.png"
-            alt="Illustration of a diverse global HR team working together with employee records and workforce tools"
-            width={1200}
-            height={800}
+            src={IMAGES.workforce.src}
+            alt={IMAGES.workforce.alt}
+            width={IMAGES.workforce.width}
+            height={IMAGES.workforce.height}
             sizes="(max-width: 768px) 100vw, 50vw"
             loading="lazy"
-            className="h-full w-full object-cover"
+            className="h-auto w-full"
           />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07112d]/90 to-transparent px-5 py-4 text-xs font-medium text-white sm:text-sm">
-            One shared workspace for people, teams and managers
-          </figcaption>
         </figure>
         <div className="hrms-reveal order-1 lg:order-2">
           <SectionEyebrow>Built for global operations</SectionEyebrow>
@@ -762,19 +735,16 @@ export default function HrmsProductPage() {
               ))}
             </div>
           </div>
-          <figure className="hrms-reveal hrms-media hrms-editorial-visual">
+          <figure className="hrms-figure hrms-reveal">
             <Image
-              src="/products/hrms-workforce-team.png"
-              alt="Diverse global team collaborating with HRMS dashboards and employee records"
-              width={1200}
-              height={800}
+              src={IMAGES.roles.src}
+              alt={IMAGES.roles.alt}
+              width={IMAGES.roles.width}
+              height={IMAGES.roles.height}
               sizes="(max-width: 768px) 100vw, 50vw"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-auto w-full"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07112d]/90 to-transparent px-5 py-4 text-xs font-medium text-white sm:text-sm">
-              One shared workspace for people, teams and managers
-            </figcaption>
           </figure>
         </div>
         <div className="mx-auto mt-6 grid max-w-7xl gap-3 px-5 sm:grid-cols-2 sm:px-8 lg:px-12">
@@ -816,19 +786,16 @@ export default function HrmsProductPage() {
       {/* ================= Why 4Biz: visual left / content right (zig-zag) ================= */}
       <section className="hrms-dark-section bg-[#09152f] py-12 text-white sm:py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:px-12">
-          <figure className="hrms-tech-visual hrms-reveal hrms-media order-2 lg:order-1">
+          <figure className="hrms-figure hrms-reveal order-2 lg:order-1">
             <Image
-              src="/products/hrms-hr-technology.png"
-              alt="Modern global HR technology workspace with automation, employee access and security visual cues"
-              width={1200}
-              height={800}
+              src={IMAGES.technology.src}
+              alt={IMAGES.technology.alt}
+              width={IMAGES.technology.width}
+              height={IMAGES.technology.height}
               sizes="(max-width: 768px) 100vw, 50vw"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-auto w-full"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07112d]/90 to-transparent px-5 py-4 text-xs font-medium text-white sm:text-sm">
-              Connected HR workflows, from everyday tasks to secure employee records
-            </figcaption>
           </figure>
           <div className="hrms-reveal order-1 lg:order-2">
             <SectionEyebrow>Why 4Biz HRMS</SectionEyebrow>
