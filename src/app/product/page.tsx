@@ -388,7 +388,7 @@ export default function ProductsListingPage() {
             {PRODUCTS.map((product) => (
               <article
                 key={product.id}
-                className="group relative overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] bg-white text-slate-900 shadow-[0_24px_60px_rgba(6,17,44,0.45)] ring-1 ring-white/90 transition-transform duration-300 ease-out hover:-translate-y-1"
+                className="product-catalog-card group relative overflow-hidden rounded-[1.75rem] sm:rounded-[2rem] bg-white text-slate-900 shadow-[0_24px_60px_rgba(6,17,44,0.45)] ring-1 ring-white/90 transition-transform duration-300 ease-out hover:-translate-y-1"
               >
                 {/* Top subtle cyan accent bar */}
                 <div
