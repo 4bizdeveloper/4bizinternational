@@ -55,3 +55,76 @@ body {
 
   html { scroll-behavior: auto; }
 }
+
+
+/* 4Biz HRMS product experience — lightweight CSS-only polish. */
+.hrms-page {
+  background: linear-gradient(135deg, #0b1e54 0%, #0d2769 48%, #0a3473 100%);
+  isolation: isolate;
+}
+.hrms-page .hrms-hero {
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(37, 99, 235, .28), transparent 36%),
+    linear-gradient(135deg, #07112d 0%, #0b1e54 58%, #103a82 100%);
+}
+.hrms-page .hrms-hero-inner { gap: clamp(1.5rem, 3vw, 2.5rem); }
+.hrms-page .hrms-hero h1 { text-wrap: balance; }
+.hrms-page .hrms-hero p { text-wrap: pretty; }
+.hrms-page .hrms-preview { perspective: 1200px; }
+.hrms-page .hrms-preview > div:nth-child(2) {
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .38), 0 0 0 1px rgba(255,255,255,.06);
+}
+.hrms-page .hrms-card {
+  position: relative;
+  isolation: isolate;
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .28s ease, border-color .28s ease;
+}
+.hrms-page .hrms-card::before {
+  position: absolute;
+  inset: 0 18% auto;
+  z-index: -1;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(34, 131, 255, .7), rgba(34, 211, 238, .75), transparent);
+  content: "";
+  opacity: .0;
+  transition: opacity .25s ease;
+}
+.hrms-page .hrms-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 48px rgba(15, 42, 105, .13);
+}
+.hrms-page .hrms-card:hover::before { opacity: 1; }
+.hrms-page section { scroll-margin-top: 5.5rem; }
+.hrms-page h2, .hrms-page h3 { text-wrap: balance; }
+.hrms-page p { text-wrap: pretty; }
+@keyframes hrms-gradient-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes hrms-rise-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.hrms-page .hrms-hero .bg-gradient-to-r {
+  background-size: 180% 180%;
+  animation: hrms-gradient-drift 8s ease-in-out infinite;
+}
+.hrms-page .hrms-reveal {
+  animation: hrms-rise-in .65s cubic-bezier(.2,.7,.25,1) both;
+}
+.hrms-page .hrms-reveal:nth-child(2n) { animation-delay: 70ms; }
+.hrms-page .hrms-reveal:nth-child(3n) { animation-delay: 120ms; }
+@media (max-width: 640px) {
+  .hrms-page .hrms-hero-inner { padding-top: 5.5rem; padding-bottom: 2.5rem; }
+  .hrms-page .hrms-preview { max-width: 100%; }
+  .hrms-page .hrms-float { animation-duration: 10s; }
+  .hrms-page .hrms-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hrms-page .hrms-reveal,
+  .hrms-page .hrms-hero .bg-gradient-to-r {
+    animation: none !important;
+  }
+  .hrms-page .hrms-card { transition: none !important; }
+}
