@@ -91,6 +91,30 @@ interface ProductItem {
  */
 const PRODUCTS: ProductItem[] = [
   {
+    id: "4biz-hrms",
+    slug: "hrms-software-uae-india",
+    name: "4Biz HRMS",
+    tagline: "AI-Powered HR, Attendance & Payroll for UAE and India",
+    category: "Human Resource Management Software",
+    status: "Now Available",
+    summary: "4Biz HRMS connects employee attendance, leave, AED and INR payroll, gratuity, QR-verified HR letters, document management and AI-powered employee self-service in one cloud-based platform for businesses operating across the UAE and India.",
+    image: "/products/4biz-hrms-preview.svg",
+    imageAlt: "4Biz HRMS workforce dashboard showing employee overview, attendance and payroll",
+    aspectRatioClass: "aspect-[4/5]",
+    highlights: [
+      "Mobile attendance, shifts, leave requests and approval workflows",
+      "Guided AED and INR payroll with payslips, advances and gratuity",
+      "AI HR assistant, AI-assisted recruitment and employee self-service",
+      "QR-verified HR letters, document expiry alerts and role-based access",
+    ],
+    metrics: [
+      { label: "Countries", value: "UAE + India" },
+      { label: "Currencies", value: "AED + INR" },
+      { label: "Employee Access", value: "No App Install" },
+    ],
+    href: "/hrms-software-uae-india",
+  },
+  {
     id: "4biz-invoicing",
     slug: "invoicing",
     name: "4Biz Invoicing",
@@ -122,7 +146,7 @@ const FAQS = [
   {
     question: "What software products does 4Biz International offer?",
     answer:
-      "4Biz International develops cloud-native business software engineered for operational efficiency. Our flagship release is 4Biz Invoicing—a comprehensive cloud billing, automated tax compliance, and receivables management platform—with additional ERP, CRM, and workflow automation modules scheduled for upcoming releases.",
+      "4Biz International develops cloud-native business software for operational efficiency, including 4Biz Invoicing for billing and tax workflows and 4Biz HRMS for employee attendance, leave, payroll and workforce management across the UAE and India.",
   },
   {
     question: "Is 4Biz Invoicing compliant with UAE VAT and international tax standards?",
