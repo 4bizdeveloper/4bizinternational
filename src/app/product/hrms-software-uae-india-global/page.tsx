@@ -289,74 +289,97 @@ function ScrollMotionScript() {
       document.querySelectorAll('.hrms-reveal').forEach(function(el){
         el.setAttribute('data-visible','1');
         el.style.setProperty('--hrms-shift','0px');
+        el.style.setProperty('--hrms-tilt','0deg');
       });
       return;
     }
     var bar=document.getElementById('hrms-scroll-progress');
+    var sections=Array.prototype.slice.call(document.querySelectorAll('section'));
     var reveals=Array.prototype.slice.call(document.querySelectorAll('.hrms-reveal'));
     var lastY=window.scrollY||0;
     var dir=1;
+    var vel=0;
     var ticking=false;
 
     reveals.forEach(function(el,idx){
       el.dataset.dir='1';
       el.dataset.stagger=String(idx%4);
       el.style.setProperty('--hrms-shift','0px');
+      el.style.setProperty('--hrms-tilt','0deg');
     });
 
-    function syncInView(){
+    function syncMotion(){
       var vh=window.innerHeight||900;
+      var clampedVel=Math.max(-18,Math.min(18,vel));
+      root.style.setProperty('--hrms-vel',clampedVel.toFixed(2)+'px');
+
+      sections.forEach(function(sec){
+        var sr=sec.getBoundingClientRect();
+        var sProg=Math.max(0,Math.min(1,(vh - sr.top)/(vh + sr.height)));
+        sec.style.setProperty('--sec-p',sProg.toFixed(4));
+        var grid=sec.querySelector('.hrms-grid-drift');
+        if(grid){
+          grid.style.transform='translate3d(0,'+((sProg-0.5)*-28).toFixed(1)+'px,0)';
+        }
+        var orb1=sec.querySelector('.hrms-orb-primary');
+        if(orb1){
+          orb1.style.transform='translate3d('+((sProg-0.5)*-36).toFixed(1)+'px,'+((sProg-0.5)*44).toFixed(1)+'px,0) scale('+(0.95+sProg*0.14).toFixed(3)+')';
+        }
+        var orb2=sec.querySelector('.hrms-orb-secondary');
+        if(orb2){
+          orb2.style.transform='translate3d('+((sProg-0.5)*42).toFixed(1)+'px,'+((sProg-0.5)*-34).toFixed(1)+'px,0)';
+        }
+      });
+
       reveals.forEach(function(el){
         var r=el.getBoundingClientRect();
-        var visible=r.top < vh*0.92 && r.bottom > vh*0.04;
-        if(visible){
+        var inBand=r.top < vh*0.93 && r.bottom > vh*0.03;
+        if(inBand){
           el.setAttribute('data-visible','1');
           el.dataset.dir=dir>0?'1':'-1';
-        }else if(r.top >= vh*0.98){
+        }else if(r.top >= vh*0.97){
           el.setAttribute('data-visible','0');
           el.dataset.dir='1';
+        }else if(r.bottom <= vh*0.02){
+          el.setAttribute('data-visible','0');
+          el.dataset.dir='-1';
         }
         var centerOffset=(r.top + r.height*0.5 - vh*0.5)/vh;
         var clamped=Math.max(-1,Math.min(1,centerOffset));
-        var speed=el.classList.contains('hrms-parallax-fast')?-26:el.classList.contains('hrms-parallax-slow')?14:-12;
-        el.style.setProperty('--hrms-shift',(clamped*speed).toFixed(2)+'px');
+        var speed=el.classList.contains('hrms-parallax-fast')?-44:el.classList.contains('hrms-parallax-slow')?22:-18;
+        var shift=(clamped*speed) + (clampedVel*0.45);
+        var tilt=clamped * (dir>0 ? -1.4 : 1.4);
+        el.style.setProperty('--hrms-shift',shift.toFixed(2)+'px');
+        el.style.setProperty('--hrms-tilt',tilt.toFixed(2)+'deg');
       });
     }
 
     function updateScroll(){
       ticking=false;
       var y=window.scrollY||0;
-      if(Math.abs(y-lastY)>2){
-        dir=y>=lastY?1:-1;
+      var delta=y-lastY;
+      vel=vel*0.65 + delta*0.35;
+      if(Math.abs(delta)>1.5){
+        dir=delta>=0?1:-1;
         root.setAttribute('data-scroll-dir',dir>0?'down':'up');
-        lastY=y;
       }
+      lastY=y;
       var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
       var p=Math.min(1,Math.max(0,y/max));
       root.style.setProperty('--hrms-progress',p.toFixed(4));
       if(bar)bar.style.transform='scaleX('+p.toFixed(4)+')';
-      syncInView();
-    }
-
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          var el=entry.target;
-          if(entry.isIntersecting){
-            el.setAttribute('data-visible','1');
-            el.dataset.dir=dir>0?'1':'-1';
-          }else if(entry.boundingClientRect.top > window.innerHeight*0.75){
-            el.setAttribute('data-visible','0');
-          }
-        });
-      },{threshold:[0,0.08,0.2],rootMargin:'0px 0px -6% 0px'});
-      reveals.forEach(function(el){io.observe(el);});
+      syncMotion();
+      if(Math.abs(vel)>0.15){
+        vel*=0.86;
+        ticking=true;
+        window.requestAnimationFrame(updateScroll);
+      }
     }
 
     window.addEventListener('scroll',function(){
       if(!ticking){ticking=true;window.requestAnimationFrame(updateScroll);}
     },{passive:true});
-    window.addEventListener('resize',syncInView,{passive:true});
+    window.addEventListener('resize',syncMotion,{passive:true});
     updateScroll();
   })();`;
   return <script dangerouslySetInnerHTML={{ __html: script }} />;
@@ -368,35 +391,35 @@ export default function HrmsProductPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <ScrollMotionScript />
       <style>{`
-        .hrms-page{--hrms-progress:0;}
+        .hrms-page{--hrms-progress:0;--hrms-vel:0px;}
         .hrms-scroll-track{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;background:rgba(7,17,45,0.14);}
         .hrms-scroll-bar{height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--hrms-progress));background:linear-gradient(90deg,#22d3ee,#3b82f6,#a78bfa);will-change:transform;}
         .hrms-reveal{
           --hrms-shift:0px;
+          --hrms-tilt:0deg;
           opacity:0;
-          transform:translate3d(0,calc(24px + var(--hrms-shift,0px)),0) scale(0.985);
-          transition:opacity 0.62s cubic-bezier(0.22,1,0.36,1),transform 0.68s cubic-bezier(0.22,1,0.36,1);
+          transform:perspective(1100px) translate3d(0,calc(38px + var(--hrms-shift,0px)),0) rotateX(2.4deg) scale(0.965);
+          transition:opacity 0.52s cubic-bezier(0.16,1,0.3,1),transform 0.62s cubic-bezier(0.16,1,0.3,1);
           will-change:transform,opacity;
         }
         .hrms-reveal[data-dir="-1"]{
-          transform:translate3d(0,calc(-20px + var(--hrms-shift,0px)),0) scale(0.988);
+          transform:perspective(1100px) translate3d(0,calc(-36px + var(--hrms-shift,0px)),0) rotateX(-2.4deg) scale(0.968);
         }
         .hrms-reveal[data-visible="1"]{
           opacity:1;
-          transform:translate3d(0,var(--hrms-shift,0px),0) scale(1);
+          transform:perspective(1100px) translate3d(0,var(--hrms-shift,0px),0) rotateX(var(--hrms-tilt,0deg)) scale(1);
         }
-        .hrms-reveal[data-stagger="1"]{transition-delay:50ms;}
-        .hrms-reveal[data-stagger="2"]{transition-delay:100ms;}
-        .hrms-reveal[data-stagger="3"]{transition-delay:150ms;}
-        .hrms-orb{will-change:transform;}
+        .hrms-reveal[data-stagger="1"]{transition-delay:45ms;}
+        .hrms-reveal[data-stagger="2"]{transition-delay:90ms;}
+        .hrms-reveal[data-stagger="3"]{transition-delay:135ms;}
+        .hrms-orb,.hrms-grid-drift{will-change:transform;}
         .hrms-figure{position:relative;width:100%;overflow:hidden;border-radius:1.25rem;background:transparent;box-shadow:0 12px 36px rgba(15,35,75,0.09);line-height:0;}
-        .hrms-figure img{width:100%;height:auto;display:block;transition:transform 0.65s cubic-bezier(0.22,1,0.36,1);}
-        .hrms-figure:hover img{transform:scale(1.02);}
-        .hrms-card{transition:transform 0.35s cubic-bezier(0.22,1,0.36,1),border-color 0.35s ease,box-shadow 0.35s ease;}
-        .hrms-card:hover{transform:translate3d(0,-4px,0);}
+        .hrms-figure img{width:100%;height:auto;display:block;transform:translate3d(0,var(--hrms-shift,0px),0) scale(1.03);transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);}
+        .hrms-card{transition:transform 0.32s cubic-bezier(0.16,1,0.3,1),border-color 0.3s ease,box-shadow 0.3s ease;}
+        .hrms-card:hover{transform:translate3d(0,-3px,0);}
         @media (prefers-reduced-motion:reduce){
           .hrms-reveal,.hrms-reveal[data-visible="1"],.hrms-reveal[data-dir="-1"]{opacity:1;transform:none;transition:none;}
-          .hrms-figure img,.hrms-card{transition:none;}
+          .hrms-figure img,.hrms-card{transform:none;transition:none;}
         }
       `}</style>
       <div aria-hidden="true" className="hrms-scroll-track"><div id="hrms-scroll-progress" className="hrms-scroll-bar" /></div>
@@ -487,6 +510,70 @@ export default function HrmsProductPage() {
         </div>
       </section>
 
+      {/* Section 1 of 2 placed above "Everything your team needs in one system." */}
+      <section className="hrms-light-section mx-auto grid max-w-7xl items-start gap-6 bg-[#f8fbff] px-4 py-7 sm:px-7 lg:grid-cols-[.88fr_1.12fr] lg:items-center lg:gap-8 lg:px-10 lg:py-9">
+        <figure className="hrms-figure hrms-reveal hrms-parallax-fast order-2 lg:order-1">
+          <Image src={IMAGES.workforce.src} alt={IMAGES.workforce.alt} width={IMAGES.workforce.width} height={IMAGES.workforce.height} sizes="(max-width: 768px) 100vw, 46vw" loading="lazy" className="h-auto w-full" />
+        </figure>
+        <div className="hrms-reveal order-1 lg:order-2">
+          <SectionEyebrow>Dedicated UAE &amp; India Capabilities</SectionEyebrow>
+          <h2 className="text-2xl font-semibold leading-tight tracking-tight text-[#111d39] sm:text-3xl">Two countries. One HR system.</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base">
+            4Biz HRMS is designed from the ground up for companies operating across the UAE and India — and can scale to global offices (SAR, QAR, OMR, KWD, BHD, USD, GBP, EUR) — while respecting each country&apos;s distinct rules.
+          </p>
+          <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="grid grid-cols-[.85fr_1.08fr_1.07fr] gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-700">
+              <span>CAPABILITY</span><span>UAE (DUBAI &amp; EMIRATES)</span><span>INDIA (&amp; GLOBAL)</span>
+            </div>
+            {[
+              ["Currency & Payroll", "Payroll and PDF payslips generated in AED with pre-release verification checks.", "Payroll and PDF payslips generated in INR with automatic part-month pay calculation."],
+              ["Leave & Holidays", "UAE labour-law aligned leave types (annual, sick, maternity, etc.) and branch-specific holidays.", "India labour-law aligned leave policies with separate office holiday calendars."],
+              ["End-of-Service & Settlements", "Gratuity-to-date tracking and final settlement statements aligned with UAE labour regulations.", "Country-specific exit and gratuity calculation rules handled separately from UAE staff."],
+              ["Compliance & Records", "Passport, visa, and contract expiry alerts plus QR-verified HR letters (NOC, salary certificates).", "Centralized employee records, onboarding checklists, and official letterhead HR letters."]
+            ].map((row) => (
+              <div key={row[0]} className="grid grid-cols-[.85fr_1.08fr_1.07fr] gap-2 border-b border-slate-100 px-3.5 py-2.5 text-xs leading-5 last:border-0">
+                <span className="font-semibold text-slate-900">{row[0]}</span>
+                <span className="text-slate-700">{row[1]}</span>
+                <span className="text-slate-700">{row[2]}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-xs leading-5 text-slate-600">Country-specific workflows are configured separately. Confirm your organization&apos;s applicable statutory requirements during implementation.</p>
+        </div>
+      </section>
+
+      {/* Section 2 of 2 placed above "Everything your team needs in one system." */}
+      <section className="hrms-light-section bg-[#eef3ff] py-7 sm:py-9">
+        <div className="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-7 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-8 lg:px-10">
+          <div className="hrms-reveal">
+            <SectionEyebrow>Built for Every Role</SectionEyebrow>
+            <h2 className="text-2xl font-semibold tracking-tight text-[#111d39] sm:text-3xl">Made for everyone at work.</h2>
+            <p className="mt-1.5 text-sm leading-6 text-slate-700 sm:text-base">4Biz HRMS connects every role in your organization with tailored mobile and desktop views so tasks move smoothly without manual follow-ups.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {roles.slice(0, 4).map(({ title, icon: Icon, text }) => (
+                <article key={title} className="hrms-card rounded-xl border border-white bg-white p-4 shadow-sm">
+                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-700"><Icon className="h-4 w-4" /></span>
+                  <h3 className="mt-2.5 text-base font-semibold text-[#172440]">{title}</h3>
+                  <p className="mt-1 text-xs leading-5 text-slate-700 sm:text-sm">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <figure className="hrms-figure hrms-reveal hrms-parallax-fast">
+            <Image src={IMAGES.roles.src} alt={IMAGES.roles.alt} width={IMAGES.roles.width} height={IMAGES.roles.height} sizes="(max-width: 768px) 100vw, 42vw" loading="lazy" className="h-auto w-full" />
+          </figure>
+        </div>
+        <div className="mx-auto mt-3 grid max-w-7xl gap-3 px-4 sm:grid-cols-2 sm:px-7 lg:px-10">
+          {roles.slice(4).map(({ title, icon: Icon, text }) => (
+            <article key={title} className="hrms-card hrms-reveal rounded-xl border border-white bg-white p-4 shadow-sm">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-700"><Icon className="h-4 w-4" /></span>
+              <h3 className="mt-2.5 text-base font-semibold text-[#172440]">{title}</h3>
+              <p className="mt-1 text-xs leading-5 text-slate-700 sm:text-sm">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section id="hrms-features" className="hrms-light-section scroll-mt-16 bg-white py-7 sm:py-9">
         <div className="mx-auto max-w-7xl px-4 sm:px-7 lg:px-10">
           <div className="hrms-reveal max-w-3xl">
@@ -567,68 +654,6 @@ export default function HrmsProductPage() {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="hrms-light-section mx-auto grid max-w-7xl items-start gap-6 bg-[#f8fbff] px-4 py-7 sm:px-7 lg:grid-cols-[.88fr_1.12fr] lg:items-center lg:gap-8 lg:px-10 lg:py-9">
-        <figure className="hrms-figure hrms-reveal hrms-parallax-fast order-2 lg:order-1">
-          <Image src={IMAGES.workforce.src} alt={IMAGES.workforce.alt} width={IMAGES.workforce.width} height={IMAGES.workforce.height} sizes="(max-width: 768px) 100vw, 46vw" loading="lazy" className="h-auto w-full" />
-        </figure>
-        <div className="hrms-reveal order-1 lg:order-2">
-          <SectionEyebrow>Dedicated UAE &amp; India Capabilities</SectionEyebrow>
-          <h2 className="text-2xl font-semibold leading-tight tracking-tight text-[#111d39] sm:text-3xl">Two countries. One HR system.</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base">
-            4Biz HRMS is designed from the ground up for companies operating across the UAE and India — and can scale to global offices (SAR, QAR, OMR, KWD, BHD, USD, GBP, EUR) — while respecting each country&apos;s distinct rules.
-          </p>
-          <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="grid grid-cols-[.85fr_1.08fr_1.07fr] gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-700">
-              <span>CAPABILITY</span><span>UAE (DUBAI &amp; EMIRATES)</span><span>INDIA (&amp; GLOBAL)</span>
-            </div>
-            {[
-              ["Currency & Payroll", "Payroll and PDF payslips generated in AED with pre-release verification checks.", "Payroll and PDF payslips generated in INR with automatic part-month pay calculation."],
-              ["Leave & Holidays", "UAE labour-law aligned leave types (annual, sick, maternity, etc.) and branch-specific holidays.", "India labour-law aligned leave policies with separate office holiday calendars."],
-              ["End-of-Service & Settlements", "Gratuity-to-date tracking and final settlement statements aligned with UAE labour regulations.", "Country-specific exit and gratuity calculation rules handled separately from UAE staff."],
-              ["Compliance & Records", "Passport, visa, and contract expiry alerts plus QR-verified HR letters (NOC, salary certificates).", "Centralized employee records, onboarding checklists, and official letterhead HR letters."]
-            ].map((row) => (
-              <div key={row[0]} className="grid grid-cols-[.85fr_1.08fr_1.07fr] gap-2 border-b border-slate-100 px-3.5 py-2.5 text-xs leading-5 last:border-0">
-                <span className="font-semibold text-slate-900">{row[0]}</span>
-                <span className="text-slate-700">{row[1]}</span>
-                <span className="text-slate-700">{row[2]}</span>
-              </div>
-            ))}
-          </div>
-          <p className="mt-2 text-xs leading-5 text-slate-600">Country-specific workflows are configured separately. Confirm your organization&apos;s applicable statutory requirements during implementation.</p>
-        </div>
-      </section>
-
-      <section className="hrms-light-section bg-[#eef3ff] py-7 sm:py-9">
-        <div className="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-7 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-8 lg:px-10">
-          <div className="hrms-reveal">
-            <SectionEyebrow>Built for Every Role</SectionEyebrow>
-            <h2 className="text-2xl font-semibold tracking-tight text-[#111d39] sm:text-3xl">Made for everyone at work.</h2>
-            <p className="mt-1.5 text-sm leading-6 text-slate-700 sm:text-base">4Biz HRMS connects every role in your organization with tailored mobile and desktop views so tasks move smoothly without manual follow-ups.</p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {roles.slice(0, 4).map(({ title, icon: Icon, text }) => (
-                <article key={title} className="hrms-card rounded-xl border border-white bg-white p-4 shadow-sm">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-700"><Icon className="h-4 w-4" /></span>
-                  <h3 className="mt-2.5 text-base font-semibold text-[#172440]">{title}</h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-700 sm:text-sm">{text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-          <figure className="hrms-figure hrms-reveal hrms-parallax-fast">
-            <Image src={IMAGES.roles.src} alt={IMAGES.roles.alt} width={IMAGES.roles.width} height={IMAGES.roles.height} sizes="(max-width: 768px) 100vw, 42vw" loading="lazy" className="h-auto w-full" />
-          </figure>
-        </div>
-        <div className="mx-auto mt-3 grid max-w-7xl gap-3 px-4 sm:grid-cols-2 sm:px-7 lg:px-10">
-          {roles.slice(4).map(({ title, icon: Icon, text }) => (
-            <article key={title} className="hrms-card hrms-reveal rounded-xl border border-white bg-white p-4 shadow-sm">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-700"><Icon className="h-4 w-4" /></span>
-              <h3 className="mt-2.5 text-base font-semibold text-[#172440]">{title}</h3>
-              <p className="mt-1 text-xs leading-5 text-slate-700 sm:text-sm">{text}</p>
-            </article>
-          ))}
         </div>
       </section>
 
