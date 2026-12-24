@@ -1,4 +1,5 @@
-import type { Metadata } from "next";\nimport type { ReactNode } from "react";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, Banknote, Bot, BriefcaseBusiness,
