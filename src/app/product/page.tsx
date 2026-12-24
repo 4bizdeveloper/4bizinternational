@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: "Enterprise Software Products | 4Biz International",
     description:
       "Explore 4Biz Invoicing and 4Biz HRMS: business billing, HR, attendance and payroll software from 4Biz International.",
-    images: [`${SITE_URL}/products/4biz-hrms-preview.svg`],
+    images: [`${SITE_URL}/products/4biz-hrms-preview.png`],
   },
 };
 
@@ -103,7 +103,7 @@ const PRODUCTS: ProductItem[] = [
     category: "Human Resource Management Software",
     status: "Now Available",
     summary: "4Biz HRMS connects employee attendance, leave, AED and INR payroll, gratuity, QR-verified HR letters, document management and AI-powered employee self-service in one cloud-based platform for businesses operating across the UAE and India.",
-    image: "/products/4biz-hrms-preview.svg",
+    image: "/products/4biz-hrms-preview.png",
     imageAlt: "4Biz HRMS workforce dashboard showing employee overview, attendance and payroll",
     aspectRatioClass: "aspect-[4/5]",
     highlights: [
