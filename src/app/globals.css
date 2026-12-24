@@ -308,3 +308,20 @@ body {
   .hrms-page .hrms-card .grid.h-12,
   .hrms-page .hrms-card .grid.h-11 { transition: none !important; }
 }
+
+/* Image-led HRMS layout refinements. Keep illustrations responsive and avoid fixed widths. */
+.hrms-page .hrms-breadcrumb { width:100%; min-width:0; }
+.hrms-page .hrms-breadcrumb ol { flex-wrap:wrap; row-gap:.45rem; }
+.hrms-page .hrms-image-band,.hrms-page .hrms-editorial-visual,.hrms-page .hrms-tech-visual { width:100%; min-width:0; }
+.hrms-page .hrms-image-band img,.hrms-page .hrms-editorial-visual img,.hrms-page .hrms-tech-visual img { display:block; max-width:100%; height:auto; }
+.hrms-page .hrms-dashboard-band { margin-top:clamp(.5rem,2vw,1.5rem); }
+.hrms-page .hrms-dashboard-band img { width:100%; aspect-ratio:12/7; object-fit:contain; background:linear-gradient(135deg,#dbeafe,#f5f3ff); }
+.hrms-page .hrms-editorial-visual img { aspect-ratio:16/8; object-fit:contain; background:linear-gradient(135deg,#eff6ff,#e0f2fe,#f3e8ff); }
+.hrms-page .hrms-tech-visual img { aspect-ratio:16/8; object-fit:contain; background:linear-gradient(135deg,#071b46,#123d91,#075985); }
+.hrms-page .hrms-light-section .hrms-image-band,
+.hrms-page .hrms-light-section .hrms-editorial-visual { border-color:rgba(99,102,241,.18); }
+@media (max-width:640px) {
+  .hrms-page .hrms-breadcrumb ol { gap:.35rem .45rem; }
+  .hrms-page .hrms-breadcrumb-current { max-width:calc(100vw - 3rem); }
+  .hrms-page .hrms-dashboard-band img,.hrms-page .hrms-editorial-visual img,.hrms-page .hrms-tech-visual img { aspect-ratio:4/3; max-height:290px; }
+}
