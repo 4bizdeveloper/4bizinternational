@@ -152,3 +152,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .product-catalog-card { transition: none !important; }
 }
+
+
+/* HRMS contrast pass: keep muted copy readable on dark panels. */
+.hrms-page .hrms-dark-section .hrms-eyebrow { color: #93c5fd; }
+.hrms-page .hrms-dark-section .text-slate-300 { color: #e2e8f0; }
+.hrms-page .hrms-dark-section .text-slate-400 { color: #cbd5e1; }
+.hrms-page .hrms-dark-section .text-slate-500 { color: #cbd5e1; }
+.hrms-page .hrms-dark-section .text-blue-200 { color: #bfdbfe; }
+.hrms-page .hrms-dark-section .text-blue-100 { color: #dbeafe; }
+.hrms-page .hrms-dark-section .text-cyan-200 { color: #a5f3fc; }
+.hrms-page .hrms-dark-section .text-cyan-300 { color: #a5f3fc; }
+
+/* FAQ heading now spans the accordion width, reducing the old side-column gap. */
+.hrms-page #faq header { margin-bottom: clamp(1rem, 2vw, 1.5rem); }
+.hrms-page #faq details summary { line-height: 1.45; }
+@media (max-width: 640px) {
+  .hrms-page #faq details { padding-block: .85rem; }
+}
