@@ -253,8 +253,7 @@ body {
 .hrms-page .hrms-preview > div:nth-child(2) {
   animation: hrms-panel-enter 1s .12s cubic-bezier(.2,.7,.25,1) both;
 }
-.hrms-page .hrms-preview .flex.h-24.items-end > div > div,
-.hrms-page .hrms-preview .sm\\:h-28.flex.h-24.items-end > div > div {
+.hrms-page .hrms-preview .flex.h-24.items-end > div > div {
   transform-origin: bottom;
   animation: hrms-bar-rise .9s cubic-bezier(.2,.75,.25,1) both;
 }
