@@ -325,3 +325,154 @@ body {
   .hrms-page .hrms-breadcrumb-current { max-width:calc(100vw - 3rem); }
   .hrms-page .hrms-dashboard-band img,.hrms-page .hrms-editorial-visual img,.hrms-page .hrms-tech-visual img { aspect-ratio:4/3; max-height:290px; }
 }
+
+
+/* Light sections become layered editorial canvases rather than flat white blocks. */
+.hrms-page .hrms-light-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 8% 14%, rgba(56,189,248,.13), transparent 31%),
+    radial-gradient(ellipse at 94% 82%, rgba(139,92,246,.11), transparent 30%),
+    linear-gradient(135deg,#ffffff 0%,#f5f9ff 52%,#f5f3ff 100%) !important;
+}
+.hrms-page .hrms-light-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(12rem,26vw,24rem);
+  aspect-ratio: 1;
+  top: 6%;
+  right: -10rem;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(34,211,238,.13),rgba(99,102,241,.045) 48%,transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.hrms-page #hrms-features {
+  background:
+    radial-gradient(ellipse at 85% 12%,rgba(129,140,248,.16),transparent 30%),
+    radial-gradient(ellipse at 12% 88%,rgba(34,211,238,.12),transparent 31%),
+    linear-gradient(145deg,#f8fbff 0%,#eef5ff 54%,#f7f2ff 100%) !important;
+}
+.hrms-page #faq {
+  background:
+    radial-gradient(ellipse at 92% 18%,rgba(45,212,191,.11),transparent 32%),
+    radial-gradient(ellipse at 8% 88%,rgba(129,140,248,.12),transparent 30%),
+    linear-gradient(135deg,#fff 0%,#f5f8ff 100%) !important;
+}
+.hrms-page .hrms-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(59,130,246,.15);
+  border-radius: 999px;
+  padding: .42rem .78rem;
+  background: linear-gradient(100deg,rgba(56,189,248,.13),rgba(139,92,246,.12));
+  color: #1d4ed8 !important;
+  letter-spacing: .16em;
+  box-shadow: 0 8px 24px rgba(59,130,246,.08);
+}
+.hrms-page .hrms-light-section .hrms-card {
+  border: 1px solid rgba(129,140,248,.18) !important;
+  border-radius: 1.7rem !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,249,255,.93)) !important;
+  box-shadow: 0 14px 38px rgba(41,72,152,.075), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hrms-page #hrms-features .hrms-card {
+  overflow: hidden;
+  box-shadow: 0 16px 44px rgba(39,74,153,.09), inset 0 1px 0 #fff;
+}
+.hrms-page #hrms-features .hrms-card > div:first-child > span:first-child {
+  background: linear-gradient(135deg,#2563eb,#7c3aed) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px rgba(79,70,229,.22);
+}
+.hrms-page #hrms-features .hrms-card:nth-child(3n + 2) > div:first-child > span:first-child {
+  background: linear-gradient(135deg,#0891b2,#2563eb) !important;
+}
+.hrms-page #hrms-features .hrms-card:nth-child(3n) > div:first-child > span:first-child {
+  background: linear-gradient(135deg,#0d9488,#22c55e) !important;
+}
+.hrms-page .hrms-light-section .hrms-card:hover {
+  box-shadow: 0 24px 58px rgba(55,86,173,.16), 0 0 0 1px rgba(99,102,241,.12);
+  transform: translateY(-6px);
+}
+.hrms-page .hrms-light-section .mt-6.grid > div {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(129,140,248,.2);
+  border-radius: 1.35rem;
+  background: linear-gradient(145deg,#fff 0%,#f4f8ff 100%);
+  box-shadow: 0 12px 28px rgba(41,72,152,.07);
+}
+.hrms-page .hrms-light-section .mt-6.grid > div::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 0;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,#22d3ee,#3b82f6,#8b5cf6);
+}
+.hrms-page .hrms-editorial-visual,
+.hrms-page .hrms-image-band,
+.hrms-page .hrms-tech-visual {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148,163,184,.18);
+  border-radius: clamp(1.35rem,3vw,2.5rem);
+  background: linear-gradient(135deg,#0b2c70,#2563eb 55%,#0e7490);
+  box-shadow: 0 26px 70px rgba(16,45,112,.17);
+}
+.hrms-page .hrms-editorial-visual img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  aspect-ratio: 16/7;
+  object-fit: cover;
+  object-position: center 46%;
+}
+.hrms-page .hrms-image-band { min-height: 0; }
+.hrms-page .hrms-dashboard-band img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/7;
+  max-height: 430px;
+  object-fit: cover;
+  object-position: center 48%;
+}
+.hrms-page .hrms-tech-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/7;
+  max-height: 380px;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.hrms-page .hrms-editorial-visual figcaption,
+.hrms-page .hrms-image-band figcaption,
+.hrms-page .hrms-tech-visual figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .85rem 1.1rem;
+  background: linear-gradient(100deg,#0c2a69,#1749a0 56%,#0e7490);
+  color: #eff6ff;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+.hrms-page .hrms-image-band figcaption span:last-child { color: #bae6fd; font-weight: 500; }
+.hrms-page .hrms-editorial-visual { box-shadow: 0 20px 54px rgba(37,99,235,.16); }
+.hrms-page .hrms-tech-visual { border-color: rgba(103,232,249,.22); box-shadow: 0 24px 70px rgba(2,8,30,.28); }
+@media (max-width: 640px) {
+  .hrms-page .hrms-editorial-visual img,
+  .hrms-page .hrms-dashboard-band img,
+  .hrms-page .hrms-tech-visual img { aspect-ratio: 4/3; max-height: 260px; }
+  .hrms-page .hrms-light-section .hrms-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hrms-page .hrms-light-section .hrms-card { transition: none !important; }
+}
