@@ -31,3 +31,27 @@ body {
   transform: translateZ(0);
   will-change: transform;
 }
+
+/* HRMS landing page: lightweight motion, isolated to its preview panel. */
+@keyframes hrms-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+.hrms-float {
+  animation: hrms-float 7s ease-in-out infinite;
+  transform: translateZ(0);
+}
+
+@media (max-width: 640px) {
+  .hrms-float { animation-duration: 9s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hrms-float {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  html { scroll-behavior: auto; }
+}
