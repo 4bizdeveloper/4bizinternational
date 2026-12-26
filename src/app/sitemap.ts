@@ -105,6 +105,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 3. Blog Articles 
   const blogPages: MetadataRoute.Sitemap = [
     {
+      url: `${baseUrl}/blog/cloud-migration-services-uae/`,
+      lastModified: new Date('2026-12-26'), // Dec 26, 2026
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${baseUrl}/blog/custom-software-development-uae/`,
       lastModified: new Date('2026-12-16'), // Dec 16, 2026
       changeFrequency: 'monthly',

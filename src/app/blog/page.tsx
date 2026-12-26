@@ -120,6 +120,20 @@ function BlogCardList({ blogs }: { blogs: BlogItem[] }) {
 
 export default function BlogsLandingPage() {
   const blogDataList: BlogItem[] = [
+
+
+    {
+      title: "Cloud Migration Services in UAE: How It Works | 4Biz",
+      excerpt: "What is cloud migration and how does it work? 4Biz International explains the steps, risks, and downtime planning for moving to the cloud in UAE.  ",
+      slug: "/blog/cloud-migration-services-uae/",
+      image: "/blog/cloud-migration-services-uae-1.webp",
+      date: "Dec 26, 2026",
+      author: "4Biz International LLC",
+      authorUrl: "https://www.4bizinternational.com/",
+      category: "Digital Marketing"
+    },
+
+
     {
       title: "Custom Software Development in UAE: What to Know | 4Biz",
       excerpt: "Need custom software? 4Biz International explains when it beats off-the-shelf, how projects work, and how to choose a developer in UAE. ",
